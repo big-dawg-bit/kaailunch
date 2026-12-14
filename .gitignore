@@ -1,0 +1,16 @@
+# Omgevingsvariabelen
+.env
+
+# Node
+node_modules/
+
+# OS-bestanden
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
