@@ -6,6 +6,7 @@ CREATE TABLE users (
     email                TEXT NOT NULL UNIQUE,
     role                 TEXT NOT NULL CHECK (role IN ('student', 'teacher', 'kitchen')),
     auth_provider        TEXT NOT NULL CHECK (auth_provider IN ('entra_id', 'local')),
+    entra_oid            UUID NULL UNIQUE,
     password_hash        TEXT NULL,
     photo_url            TEXT NULL,
     prefers_vegetarian   BOOLEAN NOT NULL DEFAULT FALSE,
@@ -16,9 +17,18 @@ CREATE TABLE users (
     CONSTRAINT users_password_hash_per_provider CHECK (
         (auth_provider = 'entra_id' AND password_hash IS NULL)
         OR (auth_provider = 'local' AND password_hash IS NOT NULL)
+    ),
+    CONSTRAINT users_entra_oid_per_provider CHECK (
+        (auth_provider = 'entra_id' AND entra_oid IS NOT NULL)
+        OR (auth_provider = 'local' AND entra_oid IS NULL)
+    ),
+    CONSTRAINT users_provider_per_role CHECK (
+        (role = 'kitchen' AND auth_provider = 'local')
+        OR (role IN ('student', 'teacher') AND auth_provider = 'entra_id')
     )
 );
 COMMENT ON TABLE users IS 'Gebruikers van KaaiLunch. Studenten en docenten loggen in via Microsoft (Entra ID), de keuken met werkmail en wachtwoord-hash.';
+COMMENT ON COLUMN users.entra_oid IS 'Vast object-ID (oid) uit het Microsoft Entra ID-token. De backend herkent studenten en docenten hieraan, niet aan hun e-mail, want die kan veranderen.';
 COMMENT ON COLUMN users.payment_customer_ref IS 'Enkel een klantreferentie bij de betaalprovider. Nooit kaartgegevens opslaan.';
 
 CREATE TABLE user_allergen (
