@@ -5,5 +5,5 @@ KaaiLunch is het IT Project van groep 9 aan de Erasmushogeschool Brussel (EhB). 
 ## Links
 
 - [Trello](https://trello.com/b/0uLaUPOH/kaailunch-g9)
-- Figma-prototype: _link volgt_
+- [Figma-prototype](https://www.figma.com/design/NEfsjZvmjPv1KM70hkWFMd/KaaiLunch-prototype?node-id=111-493&p=f&t=dMueMXFh8tiPGQKN-0)
 - [db/README.md](db/README.md): de databank starten
