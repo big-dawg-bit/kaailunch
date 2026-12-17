@@ -7,11 +7,17 @@
 --                              tijd (Europe/Brussels), niet in UTC.
 --   own_sandwich_price       : prijs van een eigen broodje, in euro.
 --   own_sandwich_max_per_day : maximaal aantal eigen broodjes per dag.
+--   pickup_from, pickup_until: het afhaaluur op de afhaaldag. VOORLOPIGE uren,
+--                              nog te bevestigen met de keuken. De backend
+--                              gebruikt ze voor de afhaalmelding, het swipen bij
+--                              het afhalen en het markeren als niet afgehaald.
 INSERT INTO settings (key, value) VALUES
     ('order_deadline',           '10:40'),
     ('cancel_days_before',       '1'),
     ('own_sandwich_price',       '3.80'),
-    ('own_sandwich_max_per_day', '20');
+    ('own_sandwich_max_per_day', '20'),
+    ('pickup_from',              '11:30'),
+    ('pickup_until',             '13:30');
 
 -- De 14 allergenen waarvoor de EU een meldingsplicht oplegt
 -- (Verordening (EU) nr. 1169/2011, bijlage II), met hun Franse en Engelse naam.
