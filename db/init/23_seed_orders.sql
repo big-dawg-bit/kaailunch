@@ -10,7 +10,7 @@
 --   nr 3  picked_up         Sarah    1x hummus                   € 3,50
 --   nr 4  paid              Youssef  2x tonijnsla                € 7,00
 --   nr 5  paid              Sarah    3x tonijnsla                € 10,50
---   -     cancelled         Lina     1x kaas, terugbetaald       € 3,00
+--   nr 6  cancelled         Lina     1x kaas, terugbetaald       € 3,00
 --   -     awaiting_payment  Sarah    1x smos hesp-kaas           € 4,00
 -- pickup_terms_accepted_at is ingevuld bij elke bestelling die betaald is of was.
 
@@ -107,11 +107,12 @@ INSERT INTO payments (order_id, provider, provider_ref, amount, status, paid_at)
 SELECT o.id, 'bancontact', 'TEST-BC-0003', 10.50, 'succeeded', '2026-12-08 13:40:00+01' FROM o;
 
 -- Geannuleerd: betaald en de dag voor de afhaaldag geannuleerd (binnen
--- cancel_days_before), dus terugbetaald. Zonder dagnummer.
+-- cancel_days_before), dus terugbetaald. Ze was betaald voor ze geannuleerd
+-- werd en houdt dus haar dagnummer 6: nummers worden nooit hergebruikt.
 WITH o AS (
-    INSERT INTO orders (user_id, pickup_date, status, total_price, created_at, pickup_terms_accepted_at, cancelled_at)
+    INSERT INTO orders (user_id, pickup_date, daily_number, status, total_price, created_at, pickup_terms_accepted_at, cancelled_at)
     VALUES ((SELECT id FROM users WHERE email = 'lina.peeters@student.kaailunch.test'),
-            '2026-12-09', 'cancelled', 3.00, '2026-12-08 14:18:00+01', '2026-12-08 14:19:00+01', '2026-12-08 16:45:00+01')
+            '2026-12-09', 6, 'cancelled', 3.00, '2026-12-08 14:18:00+01', '2026-12-08 14:19:00+01', '2026-12-08 16:45:00+01')
     RETURNING id
 ), i AS (
     INSERT INTO order_items (order_id, sandwich_id, quantity, unit_price)
