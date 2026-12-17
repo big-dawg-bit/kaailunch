@@ -2,15 +2,15 @@
 -- Bouwt voort op de ingrediënten uit 20_seed_basis.sql.
 
 -- Broodje tonijnsla heeft bewust een lage max_per_day (5), zodat het in tests
--- snel volzet is. Halal staat enkel aan waar geen vlees of kaas in zit: de hesp,
+-- snel uitverkocht is. Halal staat enkel aan waar geen vlees of kaas in zit: de hesp,
 -- kip en kaas in deze testdata zijn niet halal-gecertificeerd.
-INSERT INTO sandwiches (name, price, max_per_day, is_vegetarian, is_vegan, is_halal) VALUES
-    ('Broodje kaas',      3.00, 30, TRUE,  FALSE, FALSE),
-    ('Broodje kip curry', 3.50, 25, FALSE, FALSE, FALSE),
-    ('Broodje tonijnsla', 3.80,  5, FALSE, FALSE, TRUE),
-    ('Broodje hummus',    3.50, 15, TRUE,  TRUE,  TRUE),
-    ('Broodje ei',        3.20, 15, TRUE,  FALSE, TRUE),
-    ('Smos hesp-kaas',    4.00, 20, FALSE, FALSE, FALSE);
+INSERT INTO sandwiches (name, name_fr, name_en, price, max_per_day, is_vegetarian, is_vegan, is_halal) VALUES
+    ('Broodje kaas',      'Sandwich fromage',              'Cheese sandwich',                    3.00, 30, TRUE,  FALSE, FALSE),
+    ('Broodje kip curry', 'Sandwich poulet curry',         'Curry chicken sandwich',             3.50, 25, FALSE, FALSE, FALSE),
+    ('Broodje tonijnsla', 'Sandwich salade de thon',       'Tuna salad sandwich',                3.80,  5, FALSE, FALSE, TRUE),
+    ('Broodje hummus',    'Sandwich houmous',              'Hummus sandwich',                    3.50, 15, TRUE,  TRUE,  TRUE),
+    ('Broodje ei',        'Sandwich œuf',                  'Egg sandwich',                       3.20, 15, TRUE,  FALSE, TRUE),
+    ('Smos hesp-kaas',    'Sandwich garni jambon-fromage', 'Ham and cheese sandwich with salad', 4.00, 20, FALSE, FALSE, FALSE);
 
 -- Ingrediënten per broodje. De id's worden op naam opgezocht: een tikfout in een
 -- naam geeft NULL en laat het script falen.
