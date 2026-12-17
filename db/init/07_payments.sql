@@ -23,3 +23,9 @@ COMMENT ON TABLE payments IS 'Betalingen van bestellingen via Bancontact of Payc
 COMMENT ON COLUMN payments.provider_ref IS 'Referentie van de betaling bij de betaalprovider. Bevat nooit kaart- of rekeninggegevens.';
 
 CREATE INDEX payments_order_id_idx ON payments (order_id);
+
+-- Een bestelling kan maar één keer echt betaald zijn: hoogstens één betaling met
+-- status succeeded of refunded. Wachtende en mislukte pogingen mogen meerdere
+-- keren voorkomen.
+CREATE UNIQUE INDEX payments_one_successful_per_order_idx ON payments (order_id)
+    WHERE status IN ('succeeded', 'refunded');
